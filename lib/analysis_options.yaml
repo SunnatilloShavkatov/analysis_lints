@@ -32,7 +32,6 @@ analyzer:
   errors:
     always_declare_return_types: error
     always_put_control_body_on_new_line: error
-    always_require_non_null_named_parameters: error
     always_use_package_imports: error
     annotate_overrides: error
     annotate_redeclares: error
@@ -51,7 +50,6 @@ analyzer:
     avoid_print: warning
     avoid_redundant_argument_values: error
     avoid_relative_lib_imports: error
-    avoid_returning_null_for_future: error
     avoid_returning_this: error
     avoid_slow_async_io: error
     avoid_type_to_string: error
@@ -88,10 +86,8 @@ analyzer:
     implicit_reopen: error
     invalid_case_patterns: error
     invalid_runtime_check_with_js_interop_types: warning
-    iterable_contains_unrelated_type: error
     library_annotations: error
     library_private_types_in_public_api: error
-    list_remove_unrelated_type: error
     literal_only_boolean_expressions: error
     matching_super_parameters: error
     no_adjacent_strings_in_list: error
@@ -121,7 +117,6 @@ analyzer:
     prefer_const_literals_to_create_immutables: error
     prefer_constructors_over_static_methods: error
     prefer_contains: error
-    prefer_equal_for_default_values: error
     prefer_expression_function_bodies: warning
     prefer_final_fields: error
     prefer_final_in_for_each: error

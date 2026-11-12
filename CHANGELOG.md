@@ -1,3 +1,8 @@
+## [1.1.1] - 2026-11-12
+
+* chore: raise SDK floor to `>=3.14.0` and Flutter to `>=3.50.0`
+* fix: remove lint rules the SDK has removed from `analyzer.errors` — `always_require_non_null_named_parameters`, `avoid_returning_null_for_future`, `iterable_contains_unrelated_type`, `list_remove_unrelated_type`, `prefer_equal_for_default_values`
+
 ## [1.1.0] - 2026-08-14
 
 * feat: add Dart 3.13 primary-constructor lints — `empty_container_bodies`, `initialize_in_field_declaration`, `unnecessary_const_in_enum_constructor`, `unnecessary_primary_constructor_body`, `unnecessary_type_name_in_constructor`, `use_declaring_parameters`
