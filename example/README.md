@@ -15,17 +15,17 @@ dev_dependencies:
   analysis_lints:
     path: ../  # For local development
     # or
-    # analysis_lints: ^1.0.4  # For published version
+    # analysis_lints: ^1.2.0  # For published version
 ```
 
 ## Usage
 
-### 1. Copy analysis rules
+### 1. Include analysis rules
 
-Copy the analysis rules to your project root:
+Add the following to your project's `analysis_options.yaml`:
 
-```bash
-cp ../lib/analysis_options.yaml ./analysis_options.yaml
+```yaml
+include: package:analysis_lints/analysis_options.yaml
 ```
 
 ### 2. Run analysis

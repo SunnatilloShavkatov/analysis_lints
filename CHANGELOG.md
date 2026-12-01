@@ -1,3 +1,13 @@
+## [1.2.0] - 2026-12-01
+
+* chore: set SDK constraint to `>=3.13.0 <4.0.0` and Flutter constraint to `>=3.47.0`
+* fix: remove `argument_type_not_assignable: warning` so compile-time type mismatches remain errors
+* fix: remove `avoid_annotating_with_dynamic` (conflicted with `type_annotate_public_apis` and `strict_top_level_inference`)
+* fix: remove obsolete `avoid_final_parameters` (removed/obsolete in Dart 3.13+) and unused `omit_local_variable_types` from `analyzer.errors`
+* feat: enable `strict-casts: true` under `analyzer.language`
+* feat: sync `analyzer.errors` with all enabled `linter.rules` (including Dart 3.13 primary-constructor lints and `unintended_html_in_doc_comment`)
+* chore: remove unused `dart_code_metrics` block, stale `plugins_in_inner_options` comment, and leftover `example` plugin references; fix `README.md` override example
+
 ## [1.1.1] - 2026-11-12
 
 * chore: raise SDK floor to `>=3.14.0` and Flutter to `>=3.50.0`

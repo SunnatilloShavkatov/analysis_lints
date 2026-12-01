@@ -3,30 +3,9 @@ include: package:flutter_lints/flutter.yaml
 formatter:
   page_width: 120
 
-dart_code_metrics:
-  anti-patterns:
-    - long-method
-    - long-parameter-list
-
-  metrics:
-    number-of-methods: 10
-    weight-of-class: 0.33
-    number-of-parameters: 4
-    source-lines-of-code: 50
-    maximum-nesting-level: 5
-    cyclomatic-complexity: 20
-    maintainability-index: 50
-
-  rules:
-    - newline-before-return
-    - no-empty-block
-    - no-equal-then-else
-    - no-boolean-literal-compare
-    - prefer-trailing-comma
-    - prefer-conditional-expressions
-
 analyzer:
   language:
+    strict-casts: true
     strict-inference: true
     strict-raw-types: true
   errors:
@@ -35,22 +14,30 @@ analyzer:
     always_use_package_imports: error
     annotate_overrides: error
     annotate_redeclares: error
-    argument_type_not_assignable: warning
+    avoid_bool_literals_in_conditional_expressions: error
     avoid_classes_with_only_static_members: error
     avoid_double_and_int_checks: error
     avoid_dynamic_calls: warning
     avoid_empty_else: error
     avoid_equals_and_hash_code_on_mutable_classes: error
+    avoid_escaping_inner_quotes: error
     avoid_field_initializers_in_const_classes: error
     avoid_function_literals_in_foreach_calls: error
     avoid_implementing_value_types: error
     avoid_init_to_null: error
     avoid_js_rounded_ints: error
+    avoid_multiple_declarations_per_line: error
     avoid_positional_boolean_parameters: warning
     avoid_print: warning
     avoid_redundant_argument_values: error
     avoid_relative_lib_imports: error
+    avoid_renaming_method_parameters: error
+    avoid_return_types_on_setters: error
+    avoid_returning_null_for_void: error
     avoid_returning_this: error
+    avoid_setters_without_getters: error
+    avoid_shadowing_type_parameters: error
+    avoid_single_cascade_in_expression_statements: error
     avoid_slow_async_io: error
     avoid_type_to_string: error
     avoid_types_as_parameter_names: error
@@ -63,53 +50,73 @@ analyzer:
     body_might_complete_normally: error
     body_might_complete_normally_nullable: error
     camel_case_extensions: error
+    camel_case_types: error
     cancel_subscriptions: error
     cascade_invocations: error
     cast_nullable_to_non_nullable: error
     close_sinks: error
     collection_methods_unrelated_type: error
+    combinators_ordering: error
+    comment_references: warning
     conditional_uri_does_not_exist: error
     constant_identifier_names: error
+    control_flow_in_finally: error
     curly_braces_in_flow_control_structures: error
+    dangling_library_doc_comments: error
     depend_on_referenced_packages: error
+    deprecated_consistency: error
     deprecated_member_use_from_same_package: error
     directives_ordering: warning
     discarded_futures: warning
+    do_not_use_environment: warning
     document_ignores: warning
     empty_catches: error
     empty_constructor_bodies: error
+    empty_container_bodies: error
     empty_statements: error
+    eol_at_end_of_file: error
+    exhaustive_cases: error
     file_names: error
     flutter_style_todos: error
     hash_and_equals: error
     implementation_imports: error
+    implicit_call_tearoffs: error
     implicit_reopen: error
+    initialize_in_field_declaration: error
     invalid_case_patterns: error
     invalid_runtime_check_with_js_interop_types: warning
+    join_return_with_assignment: error
+    leading_newlines_in_multiline_strings: error
     library_annotations: error
+    library_prefixes: error
     library_private_types_in_public_api: error
     literal_only_boolean_expressions: error
     matching_super_parameters: error
+    missing_whitespace_between_adjacent_strings: error
     no_adjacent_strings_in_list: error
+    no_default_cases: warning
     no_duplicate_case_values: error
+    no_leading_underscores_for_library_prefixes: error
     no_leading_underscores_for_local_identifiers: error
     no_literal_bool_comparisons: error
     no_logic_in_create_state: error
+    no_runtimeType_toString: warning
     no_self_assignments: error
     no_wildcard_variable_uses: error
     non_constant_identifier_names: error
+    noop_primitive_operations: error
     null_check_on_nullable_type_parameter: error
     null_closures: error
-    omit_local_variable_types: error
     only_throw_errors: error
     overridden_fields: error
+    package_names: error
     parameter_assignments: error
-    # This file lives in lib/, so analyzing this repo treats it as an inner
-    # options file and flags the `plugins:` section above. Consumers include
-    # it from their package root, where plugins are allowed.
+    # Keep per AGENTS.md so inner options remain compatible if plugins are added.
     plugins_in_inner_options: ignore
     prefer_adjacent_string_concatenation: error
+    prefer_asserts_in_initializer_lists: error
     prefer_asserts_with_message: error
+    prefer_collection_literals: error
     prefer_conditional_assignment: error
     prefer_const_constructors: error
     prefer_const_constructors_in_immutables: error
@@ -135,6 +142,10 @@ analyzer:
     prefer_is_not_empty: error
     prefer_is_not_operator: error
     prefer_iterable_whereType: error
+    prefer_mixin: error
+    prefer_null_aware_method_calls: error
+    prefer_null_aware_operators: error
+    prefer_single_quotes: error
     prefer_spread_collections: error
     prefer_typing_uninitialized_variables: error
     prefer_void_to_null: error
@@ -152,44 +163,65 @@ analyzer:
     strict_top_level_inference: warning
     switch_on_type: warning
     tearoff_of_generative_constructor_of_abstract_class: error
+    test_types_in_equals: error
     throw_in_finally: error
     tighten_type_of_initializing_formals: error
     type_annotate_public_apis: error
     type_init_formals: error
     type_literal_in_constant_pattern: error
     unawaited_futures: error
+    unintended_html_in_doc_comment: warning
     unnecessary_async: warning
+    unnecessary_brace_in_string_interps: error
     unnecessary_breaks: error
     unnecessary_cast: error
     unnecessary_const: error
+    unnecessary_const_in_enum_constructor: error
     unnecessary_constructor_name: error
+    unnecessary_getters_setters: error
     unnecessary_ignore: warning
+    unnecessary_lambdas: warning
     unnecessary_late: error
+    unnecessary_library_directive: error
     unnecessary_library_name: warning
+    unnecessary_new: error
+    unnecessary_null_aware_assignments: error
+    unnecessary_null_aware_operator_on_extension_on_nullable: error
     unnecessary_null_checks: error
+    unnecessary_null_in_if_null_operators: error
     unnecessary_nullable_for_final_variable_declarations: error
+    unnecessary_overrides: error
+    unnecessary_parenthesis: error
+    unnecessary_primary_constructor_body: error
     unnecessary_raw_strings: error
     unnecessary_statements: error
     unnecessary_string_escapes: error
     unnecessary_string_interpolations: error
     unnecessary_this: error
+    unnecessary_to_list_in_spreads: error
     unnecessary_type_check: error
+    unnecessary_type_name_in_constructor: error
     unnecessary_unawaited: warning
     unnecessary_underscores: error
     unrelated_type_equality_checks: error
     use_build_context_synchronously: error
     use_colored_box: error
+    use_declaring_parameters: error
     use_decorated_box: warning
     use_enums: error
     use_full_hex_values_for_flutter_colors: error
     use_function_type_syntax_for_parameters: error
     use_is_even_rather_than_modulo: error
     use_key_in_widget_constructors: error
+    use_late_for_private_fields_and_variables: error
     use_named_constants: error
     use_null_aware_elements: error
+    use_raw_strings: error
     use_rethrow_when_possible: error
     use_setters_to_change_properties: error
     use_string_buffers: error
+    use_string_in_part_of_directives: error
+    use_super_parameters: error
     use_test_throws_matchers: error
     use_to_and_as_if_applicable: error
     use_truncating_division: warning
@@ -210,7 +242,6 @@ linter:
     - always_use_package_imports
     - annotate_overrides
     - annotate_redeclares
-    - avoid_annotating_with_dynamic
     - avoid_bool_literals_in_conditional_expressions
     - avoid_classes_with_only_static_members
     - avoid_double_and_int_checks
@@ -219,7 +250,6 @@ linter:
     - avoid_equals_and_hash_code_on_mutable_classes
     - avoid_escaping_inner_quotes
     - avoid_field_initializers_in_const_classes
-    - avoid_final_parameters
     - avoid_function_literals_in_foreach_calls
     - avoid_implementing_value_types
     - avoid_init_to_null
@@ -361,6 +391,7 @@ linter:
     - type_init_formals
     - type_literal_in_constant_pattern
     - unawaited_futures
+    - unintended_html_in_doc_comment
     - unnecessary_async
     - unnecessary_brace_in_string_interps
     - unnecessary_breaks
