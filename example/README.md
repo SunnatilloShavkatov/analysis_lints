@@ -15,7 +15,7 @@ dev_dependencies:
   analysis_lints:
     path: ../  # For local development
     # or
-    # analysis_lints: ^1.2.0  # For published version
+    # analysis_lints: ^1.2.1  # For published version
 ```
 
 ## Usage
@@ -56,8 +56,8 @@ It includes comprehensive linting rules to maintain code quality and consistency
 
 To use this package in your project:
 1. Add it to your pubspec.yaml dependencies
-2. Copy the analysis_options.yaml file to your project root
-3. Run "dart analyze" to check your code
+2. Add "include: package:analysis_lints/analysis_options.yaml" to analysis_options.yaml
+3. Run "dart fix --apply", then "dart analyze"
 
 Example completed successfully!
 ```

@@ -1,0 +1,64 @@
+# analysis_lints
+
+> Shared, strict `analysis_options.yaml` for Flutter and Dart projects. No Dart code, only analyzer and linter settings.
+> Most rules are set to `error`, so a project that adopts it will usually see many findings at first.
+
+Requirements: Dart `>=3.13.0`, Flutter `>=3.47.0` (the package depends on `flutter_lints`, so it targets Flutter projects).
+
+## Install (agent steps)
+
+1. Add the dev dependency:
+   `flutter pub add dev:analysis_lints`
+2. Put this at the top of the project's `analysis_options.yaml` (replace any other `include:`, only one is allowed):
+   `include: package:analysis_lints/analysis_options.yaml`
+3. Apply automatic fixes, then format:
+   `dart fix --apply` then `dart format .`
+   (the package sets `formatter: page_width: 120`; `dart format` reads it)
+4. Run `flutter analyze` and fix the remaining findings by hand.
+5. Done when `flutter analyze` reports no issues.
+
+## What the config turns on
+
+- `analyzer.language`: `strict-casts`, `strict-inference`, `strict-raw-types` (implicit `dynamic` is an error).
+- About 190 lint rules with an explicit severity in `analyzer.errors`; most are `error`, some are `warning`.
+- Generated files are excluded: `**/*.g.dart`, `**/*.chopper.dart`, `**/*.freezed.dart`, `**/*.config.dart`, `**/*.mocks.dart`.
+- Full list: `lib/analysis_options.yaml` in this package. In a consumer project, find the package folder via the
+  `analysis_lints` entry (`rootUri`) in `.dart_tool/package_config.json`.
+
+## Rules that cause the most findings
+
+- `always_use_package_imports` – use `package:<name>/...`, not relative imports, inside `lib/`.
+- `prefer_single_quotes`, `prefer_const_*`, `prefer_final_locals`, `prefer_final_in_for_each` – fixed by `dart fix --apply`.
+- `type_annotate_public_apis`, `always_declare_return_types`, `strict_top_level_inference` – add explicit types.
+- `unawaited_futures` (error), `discarded_futures` (warning) – `await` the future or wrap it in `unawaited(...)` from `dart:async`.
+- `avoid_dynamic_calls`, strict casts – cast or type JSON values explicitly (`json['id'] as int`).
+- `sort_constructors_first`, `sort_child_properties_last`, `directives_ordering` – reorder code.
+- `avoid_print` (warning) – use a logger or `debugPrint`.
+
+## Overriding rules
+
+In the consumer's `analysis_options.yaml`, under the same `include:`:
+
+```yaml
+include: package:analysis_lints/analysis_options.yaml
+
+analyzer:
+  errors:
+    prefer_expression_function_bodies: ignore   # change severity
+linter:
+  rules:
+    prefer_expression_function_bodies: false    # turn the rule off
+```
+
+- Local settings merge with the included file: maps merge key by key (local value wins), lists such as
+  `analyzer.exclude` are combined, so add only your own extra patterns.
+- `document_ignores` is on: every `// ignore:` / `// ignore_for_file:` needs a reason comment on the line above.
+  `unnecessary_ignore` flags ignores that no longer suppress anything.
+
+## Agent rules for consumer projects
+
+- Fix the code; do not silence rules project-wide unless the user agrees.
+- Do not edit files in the pub cache; override in the project's own `analysis_options.yaml`.
+- Do not change the Dart/Flutter SDK version to satisfy this package; report the version mismatch to the user instead.
+- A rule name the analyzer reports as unknown or removed means the SDK and the package version differ; upgrade
+  `analysis_lints` (`flutter pub upgrade analysis_lints`), do not delete rules locally.

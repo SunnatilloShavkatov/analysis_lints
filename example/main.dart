@@ -10,8 +10,8 @@ void main() {
     print('');
     print('To use this package in your project:');
     print('1. Add it to your pubspec.yaml dependencies');
-    print('2. Copy the analysis_options.yaml file to your project root');
-    print('3. Run "dart analyze" to check your code');
+    print('2. Add "include: package:analysis_lints/analysis_options.yaml" to analysis_options.yaml');
+    print('3. Run "dart fix --apply", then "dart analyze"');
     print('');
     print('Example completed successfully!');
   }

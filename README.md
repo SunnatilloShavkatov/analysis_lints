@@ -17,7 +17,7 @@ Add this package to your project's `dev_dependencies` in the `pubspec.yaml` file
 
 ```yaml
 dev_dependencies:
-  analysis_lints: ^1.2.0
+  analysis_lints: ^1.2.1
 ```
 
 ## Usage
@@ -41,6 +41,27 @@ linter:
     always_use_package_imports: false
     prefer_expression_function_bodies: false
     prefer_relative_imports: true
+```
+
+## Using with AI coding agents
+
+The package ships [`llms.txt`](llms.txt): install steps, the rules that cause the most findings and how to fix them,
+and override rules, written for coding agents (Claude Code, Cursor, Copilot, Codex). Point your agent at it, for example:
+
+> Add analysis_lints to this project following its llms.txt, run `dart fix --apply`, then fix everything
+> `flutter analyze` reports.
+
+To keep agents following the rules in later work, add this to your project's `AGENTS.md` or `CLAUDE.md`:
+
+```markdown
+## Lints
+- Lint rules come from `package:analysis_lints/analysis_options.yaml` (strict: most rules are errors,
+  strict-casts / strict-inference / strict-raw-types on). Usage notes: `llms.txt` in the analysis_lints package
+  (path via `.dart_tool/package_config.json`).
+- After editing Dart code run `dart fix --apply`, `dart format .` and `flutter analyze`; the task is done only when
+  analyze is clean.
+- Fix code instead of adding `// ignore:`; when an ignore is unavoidable, put the reason on the line above
+  (`document_ignores`).
 ```
 
 ## Customizing the rules

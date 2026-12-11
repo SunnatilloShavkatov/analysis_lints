@@ -23,6 +23,12 @@ alphabetical. Remove rules the SDK marks deprecated or removed.
 
 Keep `plugins_in_inner_options: ignore` in `analyzer: errors:`.
 
+## Consumer agent guide
+
+`llms.txt` (shipped to pub.dev) is the guide for agents in projects that use this package. When you add, remove or
+change the severity of a rule listed there, change the excludes, or change SDK constraints, update `llms.txt` and the
+README "Using with AI coding agents" section in the same commit.
+
 ## Releasing
 
 1. Bump `version:` in `pubspec.yaml` and add an entry to `CHANGELOG.md`.
