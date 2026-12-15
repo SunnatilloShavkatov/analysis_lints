@@ -1,3 +1,8 @@
+## [1.2.2] - 2026-12-15
+
+* docs: rewrite README (quick start, badges, maintainer steps), correct the rule count in `llms.txt`
+* chore: add `repository`, `issue_tracker`, `topics` and a clearer description to `pubspec.yaml`
+
 ## [1.2.1] - 2026-12-11
 
 * docs: add `llms.txt` agent guide (install steps, frequent rules, overrides) and a README section for AI coding agents

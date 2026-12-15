@@ -1,19 +1,39 @@
 # Analysis Lints
 
-Unified analysis rules set for Flutter and Dart projects
+[![pub package](https://img.shields.io/pub/v/analysis_lints.svg)](https://pub.dev/packages/analysis_lints)
+[![pub points](https://img.shields.io/pub/points/analysis_lints)](https://pub.dev/packages/analysis_lints/score)
+[![license](https://img.shields.io/github/license/SunnatilloShavkatov/analysis_lints)](LICENSE)
 
-## Features
+**One strict `analysis_options.yaml` for all your Flutter and Dart projects.** Add one dependency and one
+line, and every project and module gets the same rules.
 
-This package provides standardized lint and analysis rules for Flutter and Dart projects, allowing you to:
+- 200+ lint rules with an explicit severity, most of them `error`
+- `strict-casts`, `strict-inference` and `strict-raw-types` turned on
+- Builds on `flutter_lints`; formatter page width 120
+- Generated files (`*.g.dart`, `*.freezed.dart`, ...) are excluded
+- Ships an [`llms.txt`](llms.txt) so AI coding agents can adopt it correctly
 
-- Maintain consistent code style across multiple projects and modules
-- Enforce code quality standards for your team
-- Centrally manage and update linting rules for all your projects
-- Reduce setup time for new projects by using a predefined ruleset
+> It is strict on purpose. Expect many findings in an existing project at first; `dart fix --apply`
+> fixes most of them.
 
-## Getting started
+## Quick start
 
-Add this package to your project's `dev_dependencies` in the `pubspec.yaml` file:
+```bash
+flutter pub add dev:analysis_lints
+```
+
+```yaml
+# analysis_options.yaml
+include: package:analysis_lints/analysis_options.yaml
+```
+
+```bash
+dart fix --apply && dart format . && flutter analyze
+```
+
+## Installation
+
+Or add it by hand to `dev_dependencies` in `pubspec.yaml`:
 
 ```yaml
 dev_dependencies:
@@ -64,18 +84,20 @@ To keep agents following the rules in later work, add this to your project's `AG
   (`document_ignores`).
 ```
 
-## Customizing the rules
+## Changing the rules (maintainers)
 
-To customize the rules in this package, modify the `analysis_options.yaml` file in the package's `lib` directory.
+Rules live in [`lib/analysis_options.yaml`](lib/analysis_options.yaml): each rule is in `analyzer: errors:`
+(severity) and `linter: rules:` (enabled), kept alphabetical. Consumers get changes by upgrading the package.
 
-## Updating rules
-
-When you update the rules in this package, all projects that include it will receive the updated rules after getting the latest package version.
+1. Edit the rules, bump `version` in `pubspec.yaml`, add a `CHANGELOG.md` entry
+2. Update [`llms.txt`](llms.txt) if a rule it mentions changes
+3. `dart pub publish --dry-run`, then `dart pub publish`
 
 ## Contributing
 
-If you want to contribute to this package:
+Issues and pull requests are welcome: https://github.com/SunnatilloShavkatov/analysis_lints/issues
+Working with an AI agent on this repo? See [AGENTS.md](AGENTS.md).
 
-1. Propose rule changes through your team's standard process
-2. After approval, update the rules in the package
-3. Communicate changes to all team members for awareness
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).

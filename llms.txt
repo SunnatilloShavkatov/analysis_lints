@@ -20,7 +20,7 @@ Requirements: Dart `>=3.13.0`, Flutter `>=3.47.0` (the package depends on `flutt
 ## What the config turns on
 
 - `analyzer.language`: `strict-casts`, `strict-inference`, `strict-raw-types` (implicit `dynamic` is an error).
-- About 190 lint rules with an explicit severity in `analyzer.errors`; most are `error`, some are `warning`.
+- About 215 lint rules with an explicit severity in `analyzer.errors` (about 195 are `error`, the rest `warning`).
 - Generated files are excluded: `**/*.g.dart`, `**/*.chopper.dart`, `**/*.freezed.dart`, `**/*.config.dart`, `**/*.mocks.dart`.
 - Full list: `lib/analysis_options.yaml` in this package. In a consumer project, find the package folder via the
   `analysis_lints` entry (`rootUri`) in `.dart_tool/package_config.json`.
